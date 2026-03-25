@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-ai-rag
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+
+app:
+  rag:
+    top-k: 4
+    similarity-threshold: 0.0
+
+logging:
+  level:
+    org.springframework.ai: INFO
