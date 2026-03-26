@@ -1,21 +1,18 @@
-# Spring AI RAG (Ollama, Java 25)
+# Spring AI RAG (Google Gemini, Java 25)
 
-Spring Boot 3.5 + Spring AI ile Ollama üzerinden **RAG** (Retrieval Augmented Generation) örneği.  
+Spring Boot 3.5 + Spring AI ile Google Gemini API üzerinden **RAG** (Retrieval Augmented Generation) örneği.  
 Tüm sohbet istekleri `QuestionAnswerAdvisor` ile vektör deposundan bağlam çekerek modele gider.
 
 ## Gereksinimler
 
 - **JDK 25** (Gradle toolchain ile otomatik eşleştirilebilir)
-- [Ollama](https://ollama.com/) çalışır durumda (`ollama serve`)
+- Google Gemini API key (`GEMINI_API_KEY`)
 
-## Ollama modelleri
+## Ortam değişkeni
 
 ```bash
-ollama pull llama3.2
-ollama pull nomic-embed-text
+export GEMINI_API_KEY="your_api_key"
 ```
-
-Chat ve embedding modellerini [`application.yml`](src/main/resources/application.yml) içinden değiştirebilirsiniz.
 
 ## Çalıştırma
 
@@ -47,7 +44,7 @@ curl -s -X POST http://localhost:8080/api/chat \
 
 | Özellik | Konum |
 |--------|--------|
-| Ollama URL, chat/embedding modelleri | `spring.ai.ollama.*` |
+| Gemini API key, chat/embedding modelleri | `spring.ai.google.genai.*` |
 | RAG `topK` ve benzerlik eşiği | `app.rag.top-k`, `app.rag.similarity-threshold` |
 
 ## Derleme
