@@ -1,7 +1,7 @@
 package com.example.rag.api;
 
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.http.MediaType;
+import org.springframework.http.MediaType;import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,4 +28,11 @@ public class ChatController {
                 .content();
         return new ChatResponse(reply);
     }
+
+    @GetMapping(path = "/health", produces = MediaType.APPLICATION_JSON_VALUE)
+    public String health() {
+        String timestamp = java.time.OffsetDateTime.now().toString();
+        return String.format("{\"status\":\"OK\", \"timestamp\":\"%s\"}", timestamp);
+    }
+
 }

@@ -18,7 +18,7 @@ public class KnowledgeBaseLoader {
     @Bean
     ApplicationRunner ingestKnowledgeBase(VectorStore vectorStore, ResourceLoader resourceLoader) {
         return args -> {
-            Resource kb = resourceLoader.getResource("classpath:kb/knowledge-base.txt");
+            Resource kb = resourceLoader.getResource("classpath:kb/knowledge-base.txt");    
             if (!kb.exists()) {
                 throw new IllegalStateException("classpath:kb/knowledge-base.txt bulunamadı");
             }
